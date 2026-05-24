@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds */
+  --bg-base:        #f8fafc;   /* page background */
+  --bg-surface:     #ffffff;   /* cards, inputs */
+  --bg-subtle:      #f1f5f9;   /* hover states, striped rows */
+
+  /* Borders */
+  --border-default: #e2e8f0;   /* most borders */
+  --border-strong:  #cbd5e1;   /* hover borders */
+
+  /* Text */
+  --text-primary:   #0f172a;   /* headings */
+  --text-secondary: #475569;   /* body */
+  --text-muted:     #94a3b8;   /* labels, meta */
+  --text-faint:     #cbd5e1;   /* placeholders, disabled */
+
+  /* Accent */
+  --accent:         #a78bfa;   /* violet-400 — buttons, active */
+  --accent-hover:   #8b5cf6;   /* violet-500 — hover */
+  --accent-text:    #6d28d9;   /* violet-700 — text on light bg */
+  --accent-muted:   #ede9fe;   /* violet-50  — chip backgrounds */
+  --accent-border:  #c4b5fd;   /* violet-300 — focus rings */
+}
+
+
+[data-theme="dark"] {
+  --bg-base:        #0f172a;
+  --bg-surface:     #1e293b;
+  --bg-subtle:      #334155;
+
+  --border-default: #334155;
+  --border-strong:  #475569;
+
+  --text-primary:   #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted:     #64748b;
+  --text-faint:     #334155;
+
+  /* accent stays the same — or change it here too */
+  --accent:         #a78bfa;
+  --accent-hover:   #8b5cf6;
+  --accent-text:    #c4b5fd;
+  --accent-muted:   #2e1065;
+  --accent-border:  #7c3aed;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Now bg-base, bg-surface etc. work as Tailwind classes */
+  --color-base:           var(--bg-base);
+  --color-surface:        var(--bg-surface);
+  --color-subtle:         var(--bg-subtle);
+
+  --color-border:         var(--border-default);
+  --color-border-strong:  var(--border-strong);
+
+  --color-primary:        var(--text-primary);
+  --color-secondary:      var(--text-secondary);
+  --color-muted:          var(--text-muted);
+  --color-faint:          var(--text-faint);
+
+  --color-accent:         var(--accent);
+  --color-accent-hover:   var(--accent-hover);
+  --color-accent-text:    var(--accent-text);
+  --color-accent-muted:   var(--accent-muted);
+  --color-accent-border:  var(--accent-border);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
 }
